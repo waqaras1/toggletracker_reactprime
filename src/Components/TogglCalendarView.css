@@ -1,0 +1,918 @@
+/* Root container */
+.toggl-calendar-root {
+  min-height: 100vh;
+  background: #000000 !important;
+  color: #f5f5f5;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+
+/* Top Bar */
+.toggl-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #000 !important;
+  padding: 1.2rem 2.5rem 1.2rem 2.5rem;
+  border-bottom: none !important;
+}
+.toggl-topbar-left {
+  flex: 1;
+  font-weight: 600;
+  color: #fff;
+}
+.toggl-input {
+  background: #000 !important;
+  border: none;
+  color: #fff !important;
+  font-size: 1.3rem;
+  width: 100%;
+  padding: 0.7rem 1.2rem;
+  border-radius: 6px;
+  font-weight: 500;
+}
+.toggl-input::placeholder {
+  color: #888 !important;
+}
+.toggl-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  font-weight: 600;
+  color: #fff;
+}
+.toggl-timer-display {
+  font-size: 1.2rem;
+  font-family: 'Menlo', 'Monaco', monospace;
+  color: #fff;
+  margin-right: 0.5rem;
+}
+.toggl-play-btn {
+  background: #fff;
+  color: #232323;
+  border-radius: 50%;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  font-size: 1.3rem;
+  transition: background 0.2s;
+}
+.toggl-play-btn:hover {
+  background: #e0e0e0;
+}
+
+/* Weekbar */
+.toggl-weekbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #181818;
+  padding: 0.7rem 2.5rem;
+  border-bottom: 1px solid #222;
+}
+.toggl-weekbar-left {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+.toggl-arrow-btn {
+  background: #232323;
+  color: #f5f5f5;
+  border: none;
+  border-radius: 4px;
+  font-size: 1.1rem;
+  width: 2rem;
+  height: 2rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.toggl-arrow-btn:hover {
+  background: #333;
+}
+.toggl-week-label {
+  font-size: 1.1rem;
+  color: #f5f5f5;
+  font-weight: 500;
+}
+
+.toggl-week-label-clickable:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+.toggl-week-selector-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #232323;
+  border: 1px solid #444;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  z-index: 1000;
+  min-width: 280px;
+  padding: 16px;
+  margin-top: 8px;
+}
+
+.toggl-week-selector-section {
+  margin-bottom: 16px;
+}
+
+.toggl-week-selector-section:last-child {
+  margin-bottom: 0;
+}
+
+.toggl-week-selector-title {
+  font-size: 0.9rem;
+  color: #888;
+  font-weight: 600;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.toggl-week-selector-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+  color: #f5f5f5;
+  font-size: 0.95rem;
+}
+
+.toggl-week-selector-item:hover {
+  background: #333;
+}
+
+.toggl-week-selector-item i {
+  font-size: 1rem;
+  color: #4ecdc4;
+  width: 16px;
+}
+
+.toggl-week-selector-date-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.toggl-week-selector-date-input {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.toggl-week-selector-date-input label {
+  font-size: 0.85rem;
+  color: #aaa;
+  font-weight: 500;
+}
+.toggl-week-total {
+  margin-left: 1.5rem;
+  color: #b0b0b0;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.toggl-week-total span {
+  color: #fff;
+  font-weight: 600;
+  margin-left: 0.3rem;
+}
+.toggl-weekbar-right {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.toggl-calendar-stats {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.toggl-stat-item {
+  display: flex;
+  align-items: center;
+  font-size: 0.9rem;
+  color: #aaa;
+  font-weight: 500;
+}
+
+.toggl-stat-item i {
+  color: #4ecdc4;
+}
+.toggl-view-switcher {
+  display: flex;
+  gap: 0.5rem;
+}
+.toggl-view-btn {
+  background: #232323;
+  color: #b0b0b0;
+  border: none;
+  border-radius: 5px 5px 0 0;
+  padding: 0.5rem 1.2rem;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.toggl-view-btn-active, .toggl-view-btn:active {
+  background: #181818;
+  color: #fff;
+  border-bottom: 2px solid #fff;
+}
+.toggl-icon {
+  display: inline-block;
+  width: 1.3rem;
+  height: 1.3rem;
+  background: #444;
+  border-radius: 3px;
+}
+.toggl-icon-folder { background: #444; }
+.toggl-icon-note { background: #444; }
+.toggl-icon-billable { background: #444; }
+.toggl-icon-play { background: #fff; mask: url('data:image/svg+xml;utf8,<svg fill="black" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>') center/contain no-repeat; }
+.toggl-icon-settings { background: #444; }
+.toggl-icon-layout { background: #444; }
+
+/* Main Content */
+.toggl-main-content {
+  display: flex;
+  flex-direction: row;
+  min-height: 80vh;
+}
+
+/* Calendar Grid */
+.toggl-calendar-grid {
+  flex: 1 1 0;
+  background: #181818;
+  border-right: 1px solid #222;
+  overflow-x: auto;
+}
+.toggl-calendar-header-row {
+  display: grid;
+  grid-template-columns: 80px repeat(7, 1fr);
+  background: #181818;
+  border-bottom: 1px solid #222;
+}
+.toggl-calendar-header-cell {
+  padding: 0.7rem 0.5rem 0.3rem 0.5rem;
+  text-align: center;
+  color: #b0b0b0;
+  font-size: 1rem;
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+}
+.toggl-calendar-header-today {
+  color: #fff;
+  border-bottom: 2px solid #fff;
+}
+.toggl-calendar-header-empty {
+  background: #181818;
+  border: none;
+}
+.toggl-calendar-header-day {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.toggl-calendar-header-date {
+  font-size: 0.95rem;
+  color: #b0b0b0;
+}
+.toggl-calendar-header-total {
+  font-size: 0.9rem;
+  color: #888;
+  margin-top: 0.2rem;
+}
+.toggl-calendar-body {
+  display: flex;
+  flex-direction: column;
+}
+.toggl-calendar-row {
+  display: grid;
+  grid-template-columns: 80px repeat(7, 1fr);
+  min-height: 60px;
+  height: 60px;
+  border-bottom: 1px solid #444;
+}
+.toggl-calendar-time-cell {
+  color: #888;
+  font-size: 0.95rem;
+  text-align: right;
+  padding: 0.2rem 0.7rem 0.2rem 0.2rem;
+  background: #000000 !important;
+  border: 1px solid #444 !important;
+}
+.toggl-calendar-cell {
+  background: #000000 !important;
+  border: 1px solid #444 !important;
+  min-height: 60px;
+  height: 60px;
+  position: relative;
+  overflow: visible;
+}
+
+.toggl-calendar-row {
+  position: relative;
+  overflow: visible;
+}
+
+.toggl-calendar-body {
+  position: relative;
+  overflow: visible;
+}
+.toggl-calendar-row:last-child {
+  border-bottom: 1px solid #444;
+}
+.toggl-calendar-cell:last-child {
+  border-right: 1px solid #444;
+}
+
+/* Sidebar */
+.toggl-sidebar {
+  width: 320px;
+  background: #000000 !important;
+  padding: 2rem 1.2rem 1.2rem 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.toggl-sidebar-section {
+  background: #232323;
+  border-radius: 8px;
+  padding: 1rem;
+}
+.toggl-sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+.toggl-sidebar-plus {
+  background: #232323;
+  color: #fff;
+  border: 1px solid #444;
+  border-radius: 4px;
+  font-size: 1.1rem;
+  width: 2rem;
+  height: 2rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.toggl-sidebar-plus:hover {
+  background: #333;
+}
+
+.toggl-sidebar-content {
+  margin-top: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.toggl-sidebar-content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.toggl-sidebar-content::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+.toggl-sidebar-content::-webkit-scrollbar-thumb {
+  background: #444;
+  border-radius: 2px;
+}
+
+.toggl-sidebar-content::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+@media (max-width: 1100px) {
+  .toggl-sidebar {
+    width: 220px;
+    padding: 1.2rem 0.5rem 0.5rem 0.5rem;
+  }
+}
+@media (max-width: 900px) {
+  .toggl-main-content {
+    flex-direction: column;
+  }
+  .toggl-sidebar {
+    width: 100%;
+    padding: 1rem;
+    margin-top: 1rem;
+  }
+}
+@media (max-width: 600px) {
+  .toggl-topbar, .toggl-weekbar {
+    padding: 0.7rem 0.7rem;
+  }
+  .toggl-sidebar {
+    padding: 0.5rem;
+  }
+  .toggl-calendar-header-row, .toggl-calendar-row {
+    grid-template-columns: 50px repeat(7, 1fr);
+  }
+  .toggl-calendar-time-cell {
+    font-size: 0.8rem;
+    padding: 0.1rem 0.2rem 0.1rem 0.1rem;
+  }
+} 
+
+.toggl-calendar-event-block {
+  background: #232323 !important;
+  color: #fff !important;
+  border-radius: 10px !important;
+  border: none !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  padding: 10px 14px !important;
+  margin: 2px 0 !important;
+  min-height: 20px;
+  width: 100%;
+  box-shadow: none !important;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+  gap: 0;
+  overflow: hidden;
+}
+
+.toggl-event-block {
+  position: absolute;
+  z-index: 5;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease;
+}
+.toggl-calendar-event-block span {
+  display: block;
+  width: 100%;
+  white-space: normal;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.toggl-calendar-event-block .event-label {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 2px;
+  color: #fff;
+}
+.toggl-calendar-event-block .event-duration {
+  font-size: 14px;
+  font-weight: 400;
+  color: #e0e0e0;
+  margin-top: 4px;
+}
+.toggl-calendar-event-block:hover {
+  background: #232323 !important;
+  filter: none !important;
+  box-shadow: none !important;
+} 
+
+.toggl-add-event-form {
+  background: #232323;
+  border: 1.5px solid #4ecdc4;
+  border-radius: 6px;
+  padding: 8px 10px 8px 10px;
+  position: absolute;
+  z-index: 10;
+  top: 2px;
+  left: 2px;
+  min-width: 140px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.toggl-add-event-input {
+  background: #181818;
+  color: #f5f5f5;
+  border: 1px solid #444;
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-size: 13px;
+  margin-bottom: 2px;
+}
+.toggl-add-event-color {
+  border-radius: 4px;
+  border: 1px solid #444;
+  background: #232323;
+  color: #f5f5f5;
+  font-size: 13px;
+  padding: 2px 6px;
+}
+.toggl-add-event-btn {
+  background: #4ecdc4;
+  color: #222;
+  border: none;
+  border-radius: 4px;
+  padding: 2px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 2px;
+  transition: background 0.2s;
+}
+.toggl-add-event-btn:hover {
+  background: #38b6a8;
+}
+.toggl-add-event-cancel {
+  background: #232323;
+  color: #ff6b6b;
+  border: none;
+  border-radius: 4px;
+  font-size: 18px;
+  font-weight: 700;
+  padding: 0 8px;
+  cursor: pointer;
+  margin-left: 2px;
+  transition: background 0.2s;
+}
+.toggl-add-event-cancel:hover {
+  background: #181818;
+} 
+
+.toggl-calendar-cell-highlight {
+  background: rgba(78, 205, 196, 0.18) !important;
+  border-top: 1.5px solid #4ecdc4;
+  border-bottom: 1.5px solid #4ecdc4;
+  transition: background 0.1s;
+} 
+
+.toggl-add-event-popup {
+  background: #232323;
+  border-radius: 14px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.32);
+  padding: 24px 28px 20px 28px;
+  min-width: 320px;
+  min-height: 180px;
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: #fff;
+  border: 1.5px solid #333;
+}
+.toggl-add-event-label-row {
+  margin-bottom: 0px;
+  text-align: left;
+}
+.toggl-add-event-label-input {
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  background: transparent !important;
+  color: #fff !important;
+  border: none !important;
+  box-shadow: none !important;
+  outline: none !important;
+  padding: 0 0 4px 0 !important;
+}
+.toggl-add-event-icon-row {
+  display: flex;
+  flex-direction: row;
+  gap: 18px;
+  margin-bottom: 6px;
+  margin-top: 2px;
+  align-items: center;
+}
+.toggl-add-event-icon {
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 6px;
+  transition: background 0.15s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.toggl-add-event-icon:hover {
+  background: #292929;
+}
+.toggl-add-event-dropdown {
+  background: #232323;
+  border: 1.5px solid #444;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+  position: absolute;
+  margin-top: 8px;
+  left: 0;
+  min-width: 140px;
+  z-index: 30;
+  color: #fff;
+  font-size: 15px;
+}
+.toggl-add-event-dropdown-item {
+  padding: 8px 16px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.toggl-add-event-dropdown-item:hover {
+  background: #292929;
+}
+.toggl-add-event-note-input {
+  margin-top: 6px;
+  margin-bottom: 2px;
+}
+.toggl-add-event-billable-input {
+  margin-top: 6px;
+  margin-bottom: 2px;
+  display: flex;
+  align-items: center;
+}
+.toggl-add-event-time-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0 0 0;
+}
+.toggl-add-event-time-picker {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.toggl-add-event-arrow {
+  font-size: 20px;
+  color: #aaa;
+  margin: 0 8px;
+}
+.toggl-add-event-duration {
+  font-size: 16px;
+  color: #feca57;
+  font-weight: 600;
+  margin-left: 10px;
+}
+.toggl-add-event-btn-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+.toggl-add-event-btn-large {
+  background: #fff !important;
+  color: #232323 !important;
+  border-radius: 10px !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  padding: 8px 32px !important;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.10);
+  transition: background 0.18s;
+}
+.toggl-add-event-btn-large:hover {
+  background: #e0e0e0 !important;
+} 
+
+/* Remove unwanted scrollbars from PrimeReact dialogs */
+.p-dialog-content {
+  overflow: visible !important;
+  max-height: none !important;
+  padding-bottom: 0 !important;
+}
+.p-dialog {
+  overflow: visible !important;
+  max-height: none !important;
+}
+
+/* Drag and Drop Styles */
+.toggl-calendar-cell-drag-over {
+  background: rgba(78, 205, 196, 0.2) !important;
+  border: 2px dashed #4ecdc4 !important;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+/* Only show "Drop here" text on the first cell of the drag over range */
+.toggl-calendar-cell-drag-over:first-of-type::after {
+  content: "Drop here";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(78, 205, 196, 0.9);
+  color: #000;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  z-index: 20;
+  pointer-events: none;
+}
+
+/* First cell in the range gets stronger styling */
+.toggl-calendar-cell-drag-over:first-of-type {
+  background: rgba(78, 205, 196, 0.4) !important;
+  border-left: 3px solid #4ecdc4 !important;
+}
+
+/* Last cell in the range gets stronger styling */
+.toggl-calendar-cell-drag-over:last-of-type {
+  border-right: 3px solid #4ecdc4 !important;
+}
+
+.toggl-event-block-dragging {
+  opacity: 0.5;
+  transform: scale(0.95);
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+}
+
+.toggl-event-block {
+  transition: all 0.2s ease;
+  user-select: none;
+}
+
+.toggl-event-block:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+}
+
+.toggl-event-block:active {
+  transform: scale(0.98);
+}
+
+/* Prevent text selection during drag */
+.toggl-calendar-cell {
+  user-select: none;
+}
+
+/* Drag ghost styling */
+.toggl-event-block[draggable="true"] {
+  cursor: grab;
+}
+
+.toggl-event-block[draggable="true"]:active {
+  cursor: grabbing;
+}
+
+/* Resize handle styles */
+.toggl-event-resize-handle {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  cursor: ns-resize;
+  background: transparent;
+  z-index: 1;
+  transition: background 0.2s ease;
+  border-radius: 0 0 8px 8px;
+}
+
+.toggl-event-resize-handle:hover {
+  background: rgba(255, 255, 255, 0.15);
+  height: 10px;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.toggl-event-resize-handle:active {
+  background: rgba(255, 255, 255, 0.25);
+  height: 12px;
+}
+
+/* Resizing state styles */
+.toggl-event-block-resizing {
+  opacity: 0.95;
+  transform: scale(1.01);
+  transition: all 0.1s ease;
+  box-shadow: 0 8px 24px rgba(78, 205, 196, 0.4) !important;
+  border: 2px solid #4ecdc4 !important;
+  z-index: 15 !important;
+  animation: resize-pulse 1s ease-in-out infinite;
+}
+
+@keyframes resize-pulse {
+  0%, 100% { 
+    box-shadow: 0 8px 24px rgba(78, 205, 196, 0.4) !important;
+  }
+  50% { 
+    box-shadow: 0 8px 24px rgba(78, 205, 196, 0.6) !important;
+  }
+}
+
+.toggl-event-block-resizing .toggl-event-resize-handle {
+  background: rgba(78, 205, 196, 0.4);
+  height: 20px;
+  border-radius: 0 0 8px 8px;
+  animation: handle-pulse 0.8s ease-in-out infinite;
+}
+
+@keyframes handle-pulse {
+  0%, 100% { 
+    background: rgba(78, 205, 196, 0.4);
+  }
+  50% { 
+    background: rgba(78, 205, 196, 0.6);
+  }
+}
+
+@keyframes resize-success {
+  0% {
+    transform: scale(1.02);
+    box-shadow: 0 8px 24px rgba(78, 205, 196, 0.6) !important;
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 12px 32px rgba(78, 205, 196, 0.8) !important;
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2) !important;
+  }
+}
+
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+@keyframes dotPulse {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+/* Prevent text selection during resize */
+.toggl-event-resize-handle {
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+}
+
+/* Visual feedback for resize handle on hover */
+.toggl-event-block:hover .toggl-event-resize-handle {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Resize handle indicator */
+.toggl-event-resize-handle::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 1px;
+  transition: background 0.2s ease;
+}
+
+.toggl-event-resize-handle:hover::after {
+  background: rgba(255, 255, 255, 0.6);
+  width: 24px;
+  height: 3px;
+}
+
+.toggl-event-block-resizing .toggl-event-resize-handle::after {
+  background: rgba(78, 205, 196, 0.8);
+  width: 24px;
+  height: 3px;
+}
+
+/* Make resize handle more visible on hover */
+.toggl-event-block:hover .toggl-event-resize-handle {
+  background: rgba(255, 255, 255, 0.05);
+  height: 12px;
+} 
